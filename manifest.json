@@ -1,0 +1,7 @@
+{
+  "name": "Threat_Bars",
+  "description": "Adds a ui window for displaying threat from enemies for each party member.",
+  "version_number": "0.0.2",
+  "dependencies": [ "BepInEx-BepInExPack-5.4.2100" ],
+  "website_url": "https://github.com/corang/erenshor-threatbars"
+}

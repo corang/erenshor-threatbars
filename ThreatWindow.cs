@@ -211,6 +211,7 @@ namespace ThreatBars
                 if (e.type == EventType.MouseDown && e.button == 0 && boxRect.Contains(e.mousePosition) && !lockButtonRect.Contains(e.mousePosition) && !resizeRect.Contains(e.mousePosition))
                 {
                     isDragging = true;
+                    GameData.DraggingUIElement = true;
                     dragOffset = e.mousePosition - new Vector2(boxRect.x, boxRect.y);
                     e.Use();
                 }
@@ -218,11 +219,15 @@ namespace ThreatBars
                 {
                     boxRect.position = e.mousePosition - dragOffset;
                     SaveRectToConfig();
+                    Cursor.visible = true;
+                    Cursor.lockState = CursorLockMode.None;
                     e.Use();
                 }
                 if (isDragging && e.type == EventType.MouseUp)
                 {
                     isDragging = false;
+                    GameData.DraggingUIElement = false;
+                    // Optionally restore cursor state here if needed
                     e.Use();
                 }
 
@@ -230,6 +235,7 @@ namespace ThreatBars
                 if (e.type == EventType.MouseDown && e.button == 0 && resizeRect.Contains(e.mousePosition))
                 {
                     isResizing = true;
+                    GameData.DraggingUIElement = true;
                     resizeOffset = new Vector2(boxRect.width, boxRect.height) - (e.mousePosition - new Vector2(boxRect.x, boxRect.y));
                     e.Use();
                 }
@@ -244,6 +250,7 @@ namespace ThreatBars
                 if (isResizing && e.type == EventType.MouseUp)
                 {
                     isResizing = false;
+                    GameData.DraggingUIElement = false;
                     e.Use();
                 }
             }

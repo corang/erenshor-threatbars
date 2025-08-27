@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace ThreatBars
 {
-    [BepInPlugin("com.corang.ThreatBars", "Threat Bars", "0.0.1")]
+    [BepInPlugin("com.corang.ThreatBars", "Threat Bars", "0.0.2")]
     public class Mod : BaseUnityPlugin
     {
         internal static ConfigEntry<float> WindowX;
